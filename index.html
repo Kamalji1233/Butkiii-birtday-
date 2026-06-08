@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎉</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#000;
+}
+
+/* 🌌 AURORA BACKGROUND */
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 20%, #ff4ecd, transparent 35%),
+radial-gradient(circle at 80% 30%, #4ef0ff, transparent 35%),
+radial-gradient(circle at 50% 80%, #7cff4e, transparent 35%),
+radial-gradient(circle at 70% 60%, #ffd54e, transparent 35%);
+animation:move 12s infinite alternate;
+opacity:0.65;
+}
+
+@keyframes move{
+0%{transform:translate(0,0) scale(1);}
+100%{transform:translate(-10%,-10%) scale(1.3);}
+}
+
+/* ⭐ STARS */
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+50%{opacity:0.2;}
+}
+
+/* SLIDES */
+.slide{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+color:white;
+opacity:0;
+transform:scale(1.2);
+transition:1s ease;
+z-index:2;
+}
+
+.slide.active{
+opacity:1;
+transform:scale(1);
+}
+
+/* TEXT */
+.note{
+font-size:1.25rem;
+max-width:340px;
+line-height:1.7;
+animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+50%{transform:translateY(-10px);}
+}
+
+/* FINAL */
+.final{
+font-size:2.5rem;
+font-weight:bold;
+opacity:0;
+transform:scale(0.2);
+animation:reveal 2s forwards;
+}
+
+@keyframes reveal{
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.msg{
+margin-top:15px;
+font-size:1.05rem;
+max-width:340px;
+line-height:1.6;
+}
+
+/* 🎁 GIFTS */
+.gift{
+font-size:80px;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+margin-top:10px;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-12px);}
+}
+
+.hidden{
+display:none;
+margin-top:10px;
+font-size:1rem;
+}
+
+/* BUTTONS */
+.btns{
+position:fixed;
+bottom:15px;
+width:100%;
+display:flex;
+justify-content:center;
+gap:10px;
+z-index:10;
+}
+
+button{
+padding:10px 16px;
+border:none;
+border-radius:20px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* 🎊 CONFETTI */
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+top:-10px;
+animation:fall linear forwards;
+z-index:3;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+/* 🎈 BALLOONS */
+.balloon{
+position:absolute;
+bottom:-120px;
+font-size:28px;
+animation:rise linear infinite;
+z-index:2;
+}
+
+@keyframes rise{
+to{transform:translateY(-120vh);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.note{font-size:1.05rem;}
+.final{font-size:2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDES (9 slides) -->
+
+<div class="slide active">
+<h2 class="note">💫 A very special day is quietly arriving...</h2>
+</div>
+
+<div class="slide">
+<h2 class="note">🌸 Today the universe feels a little more beautiful than usual...</h2>
+</div>
+
+<div class="slide">
+<h2 class="note">✨ Someone kind, special, and unforgettable is being celebrated...</h2>
+</div>
+
+<div class="slide">
+<h2 class="note">💌 Wishing you endless happiness, peace, and laughter in life...</h2>
+</div>
+
+<div class="slide">
+<h2 class="note">🎂 May your journey ahead be full of success and bright moments...</h2>
+</div>
+
+<div class="slide">
+<h2 class="note">🌈 May every dream you hold become reality with time...</h2>
+</div>
+
+<div class="slide">
+<h2 class="note">🎁 Surprise Gift #1 is waiting for you...</h2>
+<div class="gift" onclick="gift1()">🎁</div>
+<div class="hidden" id="g1">💖 You are stronger and more special than you think 💖</div>
+</div>
+
+<div class="slide">
+<h2 class="note">🎈 Almost there… something magical is coming...</h2>
+<h1 style="margin-top:10px;">3... 2... 1...</h1>
+</div>
+
+<div class="slide">
+<h1 class="final">🎉 HAPPY BIRTHDAY ANU 🎉</h1>
+<p class="msg">
+May your life always shine like stars ✨<br>
+May happiness follow you everywhere ❤️<br>
+May your dreams never stop growing 🌈
+</p>
+
+<div class="gift" onclick="gift2()">🎁</div>
+<div class="hidden" id="g2">💝 You are truly loved beyond words 💝</div>
+</div>
+
+<!-- BUTTONS -->
+<div class="btns">
+<button onclick="prev()">⬅ Prev</button>
+<button onclick="next()">Next ➡</button>
+</div>
+
+<script>
+
+let slides=document.querySelectorAll(".slide");
+let i=0;
+
+/* SHOW SLIDE */
+function show(n){
+slides.forEach(s=>s.classList.remove("active"));
+slides[n].classList.add("active");
+confetti();
+}
+
+/* NEXT/PREV */
+function next(){
+if(i<slides.length-1){
+i++;
+show(i);
+}
+}
+
+function prev(){
+if(i>0){
+i--;
+show(i);
+}
+}
+
+/* AUTO SLIDE */
+setInterval(()=>{
+if(i<slides.length-1){
+i++;
+show(i);
+}
+},5500);
+
+/* GIFTS */
+function gift1(){
+document.getElementById("g1").style.display="block";
+confetti();
+}
+
+function gift2(){
+document.getElementById("g2").style.display="block";
+confetti();
+}
+
+/* CONFETTI */
+function confetti(){
+for(let j=0;j<90;j++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+c.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),5000);
+}
+}
+
+/* BALLOONS */
+for(let k=0;k<15;k++){
+let b=document.createElement("div");
+b.className="balloon";
+b.innerHTML="🎈";
+b.style.left=Math.random()*100+"vw";
+b.style.animationDuration=(Math.random()*6+6)+"s";
+document.body.appendChild(b);
+}
+
+/* STARS */
+for(let s=0;s<90;s++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+star.style.animationDelay=Math.random()*2+"s";
+document.body.appendChild(star);
+}
+
+/* START EFFECT */
+confetti();
+
+</script>
+
+</body>
+</html>
